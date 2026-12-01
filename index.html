@@ -153,6 +153,18 @@
   .form-note{font-size:13px;color:var(--muted);margin:0}
   .sent{display:none;background:color-mix(in srgb,var(--ok) 14%,var(--surface));border:1px solid var(--ok);border-radius:12px;padding:12px 14px;font-weight:700}
 
+  .trainer-chip{display:inline-flex;align-items:center;gap:12px;background:rgba(251,244,232,.07);border:1px solid rgba(251,244,232,.15);border-radius:999px;padding:8px 8px 8px 22px;margin:-8px 0 30px}
+  .trainer-chip .av{width:44px;height:44px;border-radius:50%;background:var(--fawn);color:#1b1208;font-weight:900;display:grid;place-items:center}
+  .trainer-chip b{display:block;color:var(--hero-ink);line-height:1.2}
+  .trainer-chip small{color:#bfae93;font-size:14px}
+  .trainer{padding-bottom:0}
+  .trainer-card{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:var(--shadow)}
+  .trainer-photo{aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--fawn),#7a4512);display:grid;place-items:center;overflow:hidden;border:6px solid var(--bg);box-shadow:0 0 0 2px var(--fawn)}
+  .trainer-photo span{font-size:64px;font-weight:900;color:#1b1208}
+  .trainer-photo img{width:100%;height:100%;object-fit:cover}
+  .trainer-points{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+  .trainer-points li::before{content:"✓ ";color:var(--fawn-deep);font-weight:900}
+  @media (max-width:760px){.trainer-card{grid-template-columns:1fr;text-align:center;padding:28px 20px;gap:24px}.trainer-photo{width:180px;margin:0 auto}.trainer-points{justify-items:center}}
   footer{background:var(--mask);color:#a8987f;padding:30px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
@@ -189,6 +201,7 @@
       מלינואה <span>פרו</span>
     </a>
     <ul>
+      <li><a href="#trainer">המאלף</a></li>
       <li><a href="#training">האילוף</a></li>
       <li><a href="#process">התהליך</a></li>
       <li><a href="#plans">מסלולים</a></li>
@@ -202,13 +215,14 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:var(--fawn)">רועה בלגי מלינואה · מקווים נבחרים</span>
+      <span class="eyebrow" style="color:var(--fawn)">רועה בלגי מלינואה · אילוף אישי של אבי בוגנים</span>
       <h1>לא רק כלב.<br><em>שותף מאולף</em> שמותאם בדיוק לך.</h1>
       <p>אנחנו לא מוכרים כלב ונעלמים. כל מלינואה שיוצא מאיתנו עובר תוכנית אילוף אישית שבנויה סביבך – הבית, המשפחה, השגרה והמטרות שלך – ואנחנו מאלפים גם אותך, עד שאתם עובדים כצוות אחד.</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary">אני רוצה מלינואה מאולף</a>
         <a href="#process" class="btn btn-ghost">איך זה עובד?</a>
       </div>
+      <div class="trainer-chip"><span class="av">א״ב</span><div><b>אבי בוגנים</b><small>המאלף שילווה אותך ואת הכלב באופן אישי</small></div></div>
       <div class="hero-stats">
         <div><b>1:1</b><span>אילוף אישי לכל כלב</span></div>
         <div><b>בבית שלך</b><span>מפגשי מסירה והטמעה</span></div>
@@ -264,14 +278,37 @@
   </div>
 </div>
 
+<!-- ===== המאלף ===== -->
+<section class="trainer" id="trainer">
+  <div class="wrap">
+    <div class="trainer-card">
+      <div class="trainer-photo" aria-hidden="true">
+        <!-- להחלפה בתמונה של אבי: <img src="avi.jpg" alt="אבי בוגנים"> -->
+        <span>א״ב</span>
+      </div>
+      <div>
+        <span class="eyebrow">נעים להכיר</span>
+        <h2>אבי בוגנים – המאלף שלך</h2>
+        <p class="lead">אבי מלווה כל כלב באופן אישי, מהבחירה ועד שהוא מרגיש בבית אצלך. הוא בונה את תוכנית האילוף בעצמו, עובד עם הכלב לפני המסירה, ואז מלמד אותך לעבוד איתו – כדי שהכלב יקשיב לך בדיוק כמו שהוא מקשיב לו.</p>
+        <ul class="trainer-points">
+          <li>עובד אישית עם כל כלב ועם כל משפחה</li>
+          <li>מגיע אליך הביתה למפגשי ההטמעה</li>
+          <li>זמין לשאלות גם אחרי המסירה</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">לשיחה עם אבי</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== האילוף – הלב של העסק ===== -->
 <section class="training" id="training">
   <div class="wrap grid">
     <div>
       <span class="eyebrow">ההבדל שלנו</span>
-      <h2>אנחנו מאלפים את הכלב <span style="color:var(--fawn-deep)">בשבילך</span> – לא "באופן כללי"</h2>
+      <h2>אבי מאלף את הכלב <span style="color:var(--fawn-deep)">בשבילך</span> – לא "באופן כללי"</h2>
       <p class="lead">מלינואה הוא כלב מבריק, אנרגטי ועוצמתי. בידיים הנכונות הוא הכלב הכי נאמן ומדויק שתפגשו; בלי הכוונה נכונה הוא עלול להיות מאתגר. לכן אצלנו האילוף מתחיל עוד לפני שהכלב עובר אליך, ונבנה סביב מי שאתה ומה שאתה צריך.</p>
-      <p class="quote">המטרה שלנו היא לא כלב שמקשיב למאלף. המטרה היא כלב שמקשיב <b>לך</b>.</p>
+      <p class="quote">"המטרה שלי היא לא כלב שמקשיב למאלף. המטרה היא כלב שמקשיב <b>לך</b>."<br><small style="color:var(--muted)">— אבי בוגנים</small></p>
     </div>
     <div class="training-card">
       <h3>מה כולל האילוף האישי</h3>
@@ -396,11 +433,11 @@
 <section class="contact" id="contact" style="background:var(--surface);border-top:1px solid var(--line)">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">בואו נתחיל</span>
+      <span class="eyebrow">בואו נתחיל · אבי בוגנים</span>
       <h2>ספרו לנו מה אתם מחפשים – ונתאים לכם כלב ותוכנית אילוף</h2>
-      <p class="lead">השאירו פרטים ונחזור אליכם לשיחת היכרות ללא התחייבות.</p>
+      <p class="lead">השאירו פרטים ואבי יחזור אליכם לשיחת היכרות ללא התחייבות.</p>
       <ul class="contact-lines">
-        <li>📞 <a href="tel:+972500000000">050-000-0000</a></li>
+        <li>📞 אבי בוגנים · <a href="tel:+972500000000">050-000-0000</a></li>
         <li>💬 <a href="https://wa.me/972500000000" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
         <li>📍 מרכז הארץ · ביקורים בתיאום מראש</li>
       </ul>
@@ -430,14 +467,14 @@
       </label>
       <button class="btn btn-primary" type="submit">שלחו לי פרטים בוואטסאפ</button>
       <p class="form-note">הלחיצה פותחת הודעה מוכנה בוואטסאפ עם הפרטים שמילאתם.</p>
-      <div class="sent" id="sent">תודה! נחזור אליכם בהקדם.</div>
+      <div class="sent" id="sent">תודה! אבי יחזור אליכם בהקדם.</div>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© מלינואה פרו · גידול ואילוף רועה בלגי מלינואה</span>
+    <span>© מלינואה פרו · גידול ואילוף רועה בלגי מלינואה · המאלף: אבי בוגנים</span>
     <span>אילוף אישי · התאמה לבעלים · ליווי מתמשך</span>
   </div>
 </footer>
@@ -465,7 +502,7 @@
       return;
     }
     const msg = [
-      'היי, אשמח לפרטים על מלינואה מאולף 🐕',
+      'היי אבי, אשמח לפרטים על מלינואה מאולף 🐕',
       'שם: ' + f.name.value,
       'טלפון: ' + f.phone.value,
       'מסלול: ' + f.plan.value,
