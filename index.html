@@ -189,6 +189,9 @@
   .contact-lines li{display:flex;gap:14px;align-items:center}
   .contact-lines .i{width:48px;height:48px;background:var(--white);display:grid;place-items:center;font-size:22px;flex:0 0 48px;box-shadow:4px 4px 0 var(--ink)}
   .form-note{font-size:13px;color:var(--muted);margin:0}
+  .send-err{display:none;background:#fff;border:3px solid var(--ink);padding:12px 14px;font-weight:700}
+  .send-err a{color:var(--pink-hot);font-weight:900}
+  #submit-btn[disabled]{opacity:.6;cursor:wait}
   .sent{display:none;background:var(--pink-soft);border:3px solid var(--pink);padding:12px 14px;font-weight:800}
 
   footer{background:var(--ink);color:#e9bfd2;padding:30px 0;font-size:14px;font-weight:500}
@@ -500,9 +503,11 @@
       <label>ספרו לנו קצת על הבית (ילדים, חיות נוספות, ניסיון)
         <textarea name="notes" rows="3"></textarea>
       </label>
-      <button class="btn btn-primary" type="submit"><span>שלחו לאבי בוואטסאפ ←</span></button>
-      <p class="form-note">הלחיצה פותחת הודעה מוכנה בוואטסאפ עם הפרטים שמילאתם.</p>
-      <div class="sent" id="sent">תודה! אבי יחזור אליכם בהקדם.</div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn btn-primary" type="submit" id="submit-btn"><span>שלחו את הפרטים לאבי ←</span></button>
+      <p class="form-note">הפרטים נשלחים ישירות לאבי, והוא יחזור אליכם בהקדם.</p>
+      <div class="sent" id="sent" role="status">תודה! הפרטים התקבלו – אבי יחזור אליכם בהקדם.</div>
+      <div class="send-err" id="send-err" role="alert">לא הצלחנו לשלוח כרגע. אפשר <a href="https://wa.me/972528232304" target="_blank" rel="noopener">לשלוח לאבי הודעה בוואטסאפ</a> או להתקשר ל-<a href="tel:+972528232304">052-823-2304</a>.</div>
     </form>
   </div>
 </section>
@@ -519,32 +524,45 @@
 </a>
 
 <script>
-  // מספר הוואטסאפ של העסק – להחליף למספר האמיתי (פורמט בינלאומי ללא +)
-  const WHATSAPP_NUMBER = '972528232304';
-
   document.querySelectorAll('[data-plan]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('plan').value = btn.dataset.plan;
     });
   });
 
-  document.getElementById('lead-form').addEventListener('submit', e => {
+  // שליחת הטופס לשרת, שמעביר את הפנייה ישירות לוואטסאפ של אבי
+  document.getElementById('lead-form').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target;
+    const btn = document.getElementById('submit-btn');
+    const ok = document.getElementById('sent');
+    const err = document.getElementById('send-err');
     if (!f.name.value.trim() || !f.phone.value.trim()) {
       (f.name.value.trim() ? f.phone : f.name).focus();
       return;
     }
-    const msg = [
-      'היי אבי, אשמח לפרטים על מלינואה מאולף 🐕',
-      'שם: ' + f.name.value,
-      'טלפון: ' + f.phone.value,
-      'מסלול: ' + f.plan.value,
-      'גור/בוגר: ' + f.age.value,
-      f.notes.value ? 'על הבית: ' + f.notes.value : ''
-    ].filter(Boolean).join('\n');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    document.getElementById('sent').style.display = 'block';
+    ok.style.display = err.style.display = 'none';
+    btn.disabled = true;
+    btn.firstElementChild.textContent = 'שולח...';
+    try {
+      const r = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: f.name.value, phone: f.phone.value, plan: f.plan.value,
+          age: f.age.value, notes: f.notes.value, website: f.website.value
+        })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.ok) throw new Error(data.error || r.status);
+      ok.style.display = 'block';
+      f.reset();
+    } catch (ex) {
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.firstElementChild.textContent = 'שלחו את הפרטים לאבי ←';
+    }
   });
 </script>
 </body>

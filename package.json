@@ -1,0 +1,13 @@
+{
+  "name": "malinois-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Malinois landing page with lead form that sends WhatsApp messages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
