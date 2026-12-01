@@ -3,191 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מלינואה מאולף – גורים וכלבים בוגרים עם אילוף אישי לבעלים</title>
-<meta name="description" content="כלבי רועה בלגי מלינואה מקווים נבחרים, כולל תוכנית אילוף אישית שמותאמת לך, לבית שלך ולאורח החיים שלך – עד שהכלב והבעלים עובדים כצוות אחד.">
+<title>מלינואה מאולף – אבי בוגנים | גורים וכלבים בוגרים עם אילוף אישי</title>
+<meta name="description" content="כלבי רועה בלגי מלינואה עם תוכנית אילוף אישית של המאלף אבי בוגנים – מותאמת לך, לבית שלך ולאורח החיים שלך, עד שהכלב והבעלים עובדים כצוות אחד.">
+<meta name="theme-color" content="#ff1f7a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf6ef;
-    --surface:#ffffff;
-    --ink:#1b1712;
-    --muted:#5d5448;
-    --line:#e7dccb;
-    --fawn:#c8843a;
-    --fawn-deep:#9c5f1f;
-    --mask:#15120e;
-    --hero-ink:#fbf4e8;
-    --ok:#2f7d4f;
-    --radius:18px;
-    --shadow:0 10px 30px rgba(40,25,5,.08);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#14110d; --surface:#1e1a15; --ink:#f3ebde; --muted:#b9ab97;
-      --line:#352d24; --fawn:#e09a4c; --fawn-deep:#f0b26a; --shadow:0 10px 30px rgba(0,0,0,.35);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#14110d; --surface:#1e1a15; --ink:#f3ebde; --muted:#b9ab97;
-    --line:#352d24; --fawn:#e09a4c; --fawn-deep:#f0b26a; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --pink:#ff1f7a;
+    --pink-hot:#e6005f;
+    --pink-deep:#b3004a;
+    --pink-soft:#ffe3ef;
+    --pink-mist:#fff4f9;
+    --white:#ffffff;
+    --ink:#2a0a19;
+    --muted:#6e4a5b;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+  body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
   img,svg{max-width:100%;display:block}
   a{color:inherit}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{line-height:1.2;margin:0 0 .5em}
-  h2{font-size:clamp(28px,4vw,40px);font-weight:900}
-  .eyebrow{display:inline-block;font-weight:700;color:var(--fawn-deep);letter-spacing:.02em;margin-bottom:10px;font-size:15px}
-  .lead{color:var(--muted);font-size:19px;max-width:680px}
-  section{padding:88px 0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.05;margin:0 0 .45em;font-weight:900;letter-spacing:-.02em}
+  h2{font-size:clamp(34px,5.4vw,64px)}
+  h2 .hl{background:var(--pink);color:var(--white);padding:0 .18em;display:inline-block;transform:skew(-6deg)}
+  h2 .hl > span{display:inline-block;transform:skew(6deg)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--pink);font-size:15px;letter-spacing:.06em;margin-bottom:14px}
+  .kicker::before{content:"";width:34px;height:4px;background:currentColor}
+  .lead{color:var(--muted);font-size:20px;max-width:680px;font-weight:500}
+  section{padding:100px 0;position:relative}
 
-  /* nav */
-  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--mask) 92%,transparent);backdrop-filter:blur(8px);color:var(--hero-ink)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none}
-  .logo span{color:var(--fawn)}
-  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500}
-  .nav ul a{text-decoration:none;opacity:.85}
-  .nav ul a:hover{opacity:1;color:var(--fawn)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:17px;transition:transform .15s, background .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--fawn);color:#1b1208}
-  .btn-primary:hover{background:#d99247}
-  .btn-ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(251,244,232,.35)}
-  .btn-sm{padding:9px 18px;font-size:15px}
+  /* ===== כפתורים ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 34px;font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transform:skew(-8deg);transition:transform .15s, box-shadow .15s, background .15s}
+  .btn > span{display:inline-block;transform:skew(8deg)}
+  .btn-primary{background:var(--pink);color:var(--white);box-shadow:6px 6px 0 var(--ink)}
+  .btn-primary:hover{transform:skew(-8deg) translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .btn-white{background:var(--white);color:var(--pink-hot);box-shadow:6px 6px 0 var(--ink)}
+  .btn-white:hover{transform:skew(-8deg) translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+  .btn-line{background:transparent;color:var(--white);border:3px solid var(--white)}
+  .btn-line:hover{background:var(--white);color:var(--pink-hot)}
+  .btn-sm{padding:11px 20px;font-size:15px;box-shadow:4px 4px 0 var(--ink)}
 
-  /* hero */
-  .hero{background:radial-gradient(1200px 600px at 15% 30%, #3a2814 0%, var(--mask) 60%);color:var(--hero-ink);padding:80px 0 96px;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:900;letter-spacing:-.01em}
-  .hero h1 em{font-style:normal;color:var(--fawn)}
-  .hero p{font-size:20px;color:#d9cbb4;max-width:560px}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 34px}
-  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
-  .hero-stats b{display:block;font-size:30px;font-weight:900;color:var(--fawn)}
-  .hero-stats span{font-size:15px;color:#bfae93}
-  .hero-art{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:center;width:100%}
-  .hero-art .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%, #c8843a 0%, #8a521c 55%, transparent 56%)}
-  .hero-art .ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1.5px dashed rgba(200,132,58,.45)}
-  .hero-art svg{position:relative;width:100%;height:100%}
-  .badge{position:absolute;background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px}
-  .badge i{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block}
-  .badge.b1{top:8%;left:-4%}
-  .badge.b2{bottom:10%;right:-6%}
+  /* ===== ניווט ===== */
+  .nav{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:4px solid var(--pink)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--pink)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:800}
+  .nav ul a{text-decoration:none;position:relative}
+  .nav ul a::after{content:"";position:absolute;right:0;bottom:-6px;height:3px;width:0;background:var(--pink);transition:width .2s}
+  .nav ul a:hover::after{width:100%}
 
-  /* key promise */
-  .promise{background:var(--surface);border-bottom:1px solid var(--line)}
-  .promise .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:34px;padding-bottom:34px}
-  .promise div{display:flex;gap:12px;align-items:flex-start}
-  .promise .ic{flex:0 0 42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--fawn) 16%,transparent);display:grid;place-items:center;color:var(--fawn-deep)}
-  .promise b{display:block}
-  .promise small{color:var(--muted);font-size:14px}
+  /* ===== HERO ===== */
+  .hero{background:var(--pink);color:var(--white);padding:70px 0 150px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);overflow:hidden;position:relative}
+  .hero::before{content:"MALINOIS";position:absolute;bottom:4%;left:-2%;font-size:clamp(110px,20vw,300px);font-weight:900;color:rgba(255,255,255,.1);letter-spacing:-.04em;line-height:1;pointer-events:none;direction:ltr}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+  .hero .kicker{color:var(--white)}
+  .hero h1{font-size:clamp(42px,6.6vw,86px);text-shadow:5px 5px 0 var(--pink-deep)}
+  .hero h1 .box{background:var(--white);color:var(--pink-hot);padding:0 .16em;display:inline-block;transform:skew(-6deg) rotate(-1deg);text-shadow:none;margin:.06em 0}
+  .hero p{font-size:21px;max-width:580px;font-weight:500;color:#fff}
+  .hero-ctas{display:flex;gap:18px;flex-wrap:wrap;margin:32px 0 30px}
+  .trainer-chip{display:inline-flex;align-items:center;gap:12px;background:var(--white);color:var(--ink);padding:8px 8px 8px 24px;box-shadow:5px 5px 0 var(--pink-deep)}
+  .trainer-chip .av{width:46px;height:46px;background:var(--pink);color:var(--white);font-weight:900;display:grid;place-items:center;font-size:17px}
+  .trainer-chip b{display:block;line-height:1.15;font-size:18px}
+  .trainer-chip small{color:var(--muted);font-size:14px;font-weight:500}
+  .hero-art{position:relative;max-width:460px;width:100%;justify-self:center}
+  .hero-art .frame{background:var(--white);aspect-ratio:1/1;transform:rotate(4deg);box-shadow:14px 14px 0 var(--pink-deep);display:grid;place-items:center;padding:30px}
+  .hero-art .frame svg{transform:rotate(-4deg)}
+  .stamp{position:absolute;background:var(--ink);color:var(--white);font-weight:900;padding:10px 16px;font-size:15px;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--white)}
+  .stamp.s1{top:-14px;right:-10px}
+  .stamp.s2{bottom:6%;left:-18px;transform:rotate(5deg);background:var(--white);color:var(--pink-hot);box-shadow:4px 4px 0 var(--ink)}
 
-  /* training highlight */
+  /* ===== פס רץ ===== */
+  .ticker-clip{overflow:hidden;margin-top:-80px;padding:24px 0;position:relative;z-index:5}
+  .ticker{background:var(--ink);color:var(--white);overflow:hidden;transform:rotate(-2deg);margin:0 -40px;border-top:4px solid var(--pink);border-bottom:4px solid var(--pink)}
+  .ticker-track{display:flex;width:max-content;animation:tick 28s linear infinite}
+  .ticker span{font-weight:900;font-size:24px;padding:16px 28px;white-space:nowrap}
+  .ticker span::after{content:"✦";color:var(--pink);margin-right:56px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
+
+  /* ===== מספרים ===== */
+  .stats{padding:90px 0 40px}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--pink);padding:0}
+  .stat{padding:28px 24px;border-left:4px solid var(--ink)}
+  .stat:last-child{border-left:0}
+  .stat b{display:block;font-size:clamp(32px,4vw,50px);font-weight:900;color:var(--pink);line-height:1}
+  .stat span{font-weight:800;display:block;margin-top:8px}
+  .stat small{color:var(--muted);font-size:14px}
+
+  /* ===== המאלף ===== */
+  .trainer-card{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+  .trainer-photo{position:relative}
+  .trainer-photo .ph{aspect-ratio:4/5;background:var(--pink);display:grid;place-items:center;overflow:hidden;box-shadow:16px 16px 0 var(--ink);transform:rotate(-2deg)}
+  .trainer-photo .ph span{font-size:110px;font-weight:900;color:var(--white)}
+  .trainer-photo .ph img{width:100%;height:100%;object-fit:cover}
+  .trainer-photo .name-tag{position:absolute;bottom:-18px;right:-14px;background:var(--white);border:4px solid var(--ink);font-weight:900;padding:8px 16px;font-size:20px;transform:rotate(2deg)}
+  .trainer-points{list-style:none;padding:0;margin:20px 0 32px;display:grid;gap:12px}
+  .trainer-points li{display:flex;gap:12px;align-items:center;font-weight:800;font-size:18px}
+  .trainer-points li::before{content:"";width:16px;height:16px;background:var(--pink);transform:rotate(45deg);flex:0 0 16px}
+
+  /* ===== האילוף (בלוק ורוד) ===== */
+  .training{background:var(--pink);color:var(--white);clip-path:polygon(0 6%,100% 0,100% 94%,0 100%);padding:150px 0}
   .training .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .training-card{background:var(--mask);color:var(--hero-ink);border-radius:24px;padding:36px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .training-card::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--fawn);opacity:.14;top:-90px;left:-90px}
-  .training-card h3{font-size:24px;color:var(--fawn)}
-  .checks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
-  .checks li{display:flex;gap:12px;align-items:flex-start}
-  .checks li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--fawn);color:#1b1208;font-weight:900;display:grid;place-items:center;font-size:14px;margin-top:2px}
-  .quote{border-right:4px solid var(--fawn);padding:6px 18px 6px 0;margin:26px 0 0;font-size:19px;font-weight:500}
+  .training .kicker{color:var(--white)}
+  .training h2 .hl{background:var(--white);color:var(--pink-hot)}
+  .training .lead{color:#fff}
+  .quote{border-right:8px solid var(--white);padding:4px 20px 4px 0;margin:30px 0 0;font-size:24px;font-weight:900;line-height:1.3}
+  .quote small{display:block;font-size:16px;font-weight:700;opacity:.85;margin-top:8px}
+  .training-card{background:var(--white);color:var(--ink);padding:38px;box-shadow:14px 14px 0 var(--ink)}
+  .training-card h3{font-size:28px;color:var(--pink)}
+  .checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px;counter-reset:c}
+  .checks li{display:flex;gap:14px;align-items:flex-start}
+  .checks li::before{counter-increment:c;content:"0" counter(c);flex:0 0 46px;height:46px;background:var(--pink);color:var(--white);font-weight:900;display:grid;place-items:center;font-size:17px}
 
-  /* steps */
-  .steps{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .step-list{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px;counter-reset:s;list-style:none;padding:0}
-  .step-list li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px}
-  .step-list li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fawn);color:#1b1208;font-weight:900;font-size:20px;margin-bottom:14px}
-  .step-list h3{font-size:19px}
+  /* ===== התהליך ===== */
+  .step-list{display:grid;grid-template-columns:repeat(5,1fr);margin-top:50px;counter-reset:s;list-style:none;padding:0;border:4px solid var(--ink)}
+  .step-list li{padding:30px 22px;border-left:4px solid var(--ink);background:var(--white);transition:background .2s,color .2s}
+  .step-list li:last-child{border-left:0}
+  .step-list li:hover{background:var(--pink);color:var(--white)}
+  .step-list li:hover p{color:#fff}
+  .step-list li::before{counter-increment:s;content:"0" counter(s);display:block;font-size:56px;font-weight:900;color:var(--pink);line-height:1;margin-bottom:14px}
+  .step-list li:hover::before{color:var(--white)}
+  .step-list h3{font-size:21px}
   .step-list p{margin:0;color:var(--muted);font-size:15.5px}
 
-  /* packages */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  .plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
-  .plan.featured{border:2px solid var(--fawn);transform:translateY(-10px)}
-  .plan .tag{align-self:flex-start;background:var(--fawn);color:#1b1208;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
-  .plan h3{font-size:24px}
-  .plan .for{color:var(--muted);margin:0 0 16px;font-size:15.5px}
-  .plan .dur{font-weight:800;color:var(--fawn-deep);margin-bottom:12px}
-  .plan ul{padding:0;margin:0 0 24px;list-style:none;display:grid;gap:9px;flex:1}
-  .plan ul li{padding-right:24px;position:relative;font-size:15.5px}
-  .plan ul li::before{content:"";position:absolute;right:0;top:9px;width:10px;height:10px;border-radius:3px;background:var(--fawn)}
+  /* ===== מסלולים ===== */
+  .plans-sec{background:var(--pink-mist);border-top:4px solid var(--pink);border-bottom:4px solid var(--pink)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px;align-items:stretch}
+  .plan{background:var(--white);border:4px solid var(--ink);padding:32px 28px;display:flex;flex-direction:column;box-shadow:10px 10px 0 var(--ink);position:relative}
+  .plan.featured{background:var(--pink);color:var(--white);transform:scale(1.04)}
+  .plan .tag{position:absolute;top:-20px;right:20px;background:var(--ink);color:var(--white);font-weight:900;font-size:14px;padding:6px 14px;transform:rotate(-3deg)}
+  .plan h3{font-size:32px}
+  .plan .for{color:var(--muted);margin:0 0 16px;font-weight:500}
+  .plan.featured .for{color:#fff}
+  .plan .dur{font-weight:900;color:var(--pink);margin-bottom:16px;border-bottom:3px solid currentColor;padding-bottom:10px}
+  .plan.featured .dur{color:var(--white)}
+  .plan ul{padding:0;margin:0 0 28px;list-style:none;display:grid;gap:10px;flex:1}
+  .plan ul li{padding-right:26px;position:relative;font-weight:500}
+  .plan ul li::before{content:"";position:absolute;right:2px;top:8px;width:11px;height:11px;background:var(--pink);transform:rotate(45deg)}
+  .plan.featured ul li::before{background:var(--white)}
   .plan .btn{width:100%}
-  .plan .btn-outline{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 
-  /* why */
-  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-  .why-grid article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .why-grid h3{font-size:20px}
+  /* ===== למה מלינואה ===== */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+  .why-grid article{border-top:8px solid var(--pink);padding-top:22px}
+  .why-grid .num{font-size:70px;font-weight:900;line-height:.9;color:var(--pink-soft);-webkit-text-stroke:2px var(--pink)}
+  .why-grid h3{font-size:24px;margin-top:10px}
   .why-grid p{margin:0;color:var(--muted)}
-  .warn{margin-top:28px;background:color-mix(in srgb,var(--fawn) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--fawn) 40%,transparent);border-radius:var(--radius);padding:20px 24px}
+  .warn{margin-top:40px;background:var(--ink);color:var(--white);padding:24px 28px;font-size:18px;border-right:10px solid var(--pink)}
+  .warn b{color:var(--pink)}
 
-  /* guarantee */
-  .guarantee{background:var(--mask);color:var(--hero-ink)}
-  .guarantee .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-  .seal{width:170px;height:170px;border-radius:50%;border:3px solid var(--fawn);display:grid;place-items:center;text-align:center;font-weight:900;color:var(--fawn);font-size:20px;line-height:1.2;padding:16px}
-  .guarantee p{color:#d9cbb4;font-size:18px;max-width:720px}
+  /* ===== ליווי ===== */
+  .guarantee{background:var(--ink);color:var(--white);overflow:hidden}
+  .guarantee .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .seal{width:200px;height:200px;border-radius:50%;background:var(--pink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:24px;line-height:1.1;padding:20px;transform:rotate(-10deg);box-shadow:0 0 0 8px var(--ink),0 0 0 12px var(--pink)}
+  .guarantee p{color:#f6d7e5;font-size:19px;max-width:720px}
 
-  /* faq */
-  .faq{max-width:820px}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
-  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px}
+  /* ===== שאלות ===== */
+  .faq{max-width:880px}
+  details{border:4px solid var(--ink);margin-bottom:16px;background:var(--white);transition:box-shadow .15s}
+  details[open]{box-shadow:8px 8px 0 var(--pink)}
+  summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:20px;padding:20px 24px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--fawn-deep);font-size:24px;line-height:1}
+  summary::after{content:"+";background:var(--pink);color:var(--white);width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;font-size:26px;line-height:1}
   details[open] summary::after{content:"–"}
-  details p{color:var(--muted);margin:12px 0 0}
+  details p{color:var(--muted);margin:0;padding:0 24px 22px;font-size:17px}
 
-  /* contact */
-  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);display:grid;gap:14px}
-  label{font-weight:700;font-size:15px;display:grid;gap:6px}
-  input,select,textarea{font-family:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fawn)}
+  /* ===== יצירת קשר ===== */
+  .contact{background:var(--pink);color:var(--white);clip-path:polygon(0 5%,100% 0,100% 100%,0 100%);padding-top:150px}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .contact .kicker{color:var(--white)}
+  .contact h2 .hl{background:var(--white);color:var(--pink-hot)}
+  .contact .lead{color:#fff}
+  form{background:var(--white);color:var(--ink);padding:34px;box-shadow:14px 14px 0 var(--ink);display:grid;gap:16px}
+  form h3{font-size:28px;margin:0}
+  label{font-weight:800;font-size:15px;display:grid;gap:6px}
+  input,select,textarea{font-family:inherit;font-size:16px;padding:14px;border:3px solid var(--ink);background:var(--white);color:var(--ink);width:100%;border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .contact-lines{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;font-size:18px}
-  .contact-lines li{display:flex;gap:12px;align-items:center}
+  form .btn{width:100%;margin-top:6px}
+  .contact-lines{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:16px;font-size:20px;font-weight:800}
+  .contact-lines li{display:flex;gap:14px;align-items:center}
+  .contact-lines .i{width:48px;height:48px;background:var(--white);display:grid;place-items:center;font-size:22px;flex:0 0 48px;box-shadow:4px 4px 0 var(--ink)}
   .form-note{font-size:13px;color:var(--muted);margin:0}
-  .sent{display:none;background:color-mix(in srgb,var(--ok) 14%,var(--surface));border:1px solid var(--ok);border-radius:12px;padding:12px 14px;font-weight:700}
+  .sent{display:none;background:var(--pink-soft);border:3px solid var(--pink);padding:12px 14px;font-weight:800}
 
-  .trainer-chip{display:inline-flex;align-items:center;gap:12px;background:rgba(251,244,232,.07);border:1px solid rgba(251,244,232,.15);border-radius:999px;padding:8px 8px 8px 22px;margin:-8px 0 30px}
-  .trainer-chip .av{width:44px;height:44px;border-radius:50%;background:var(--fawn);color:#1b1208;font-weight:900;display:grid;place-items:center}
-  .trainer-chip b{display:block;color:var(--hero-ink);line-height:1.2}
-  .trainer-chip small{color:#bfae93;font-size:14px}
-  .trainer{padding-bottom:0}
-  .trainer-card{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:36px;box-shadow:var(--shadow)}
-  .trainer-photo{aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--fawn),#7a4512);display:grid;place-items:center;overflow:hidden;border:6px solid var(--bg);box-shadow:0 0 0 2px var(--fawn)}
-  .trainer-photo span{font-size:64px;font-weight:900;color:#1b1208}
-  .trainer-photo img{width:100%;height:100%;object-fit:cover}
-  .trainer-points{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
-  .trainer-points li::before{content:"✓ ";color:var(--fawn-deep);font-weight:900}
-  @media (max-width:760px){.trainer-card{grid-template-columns:1fr;text-align:center;padding:28px 20px;gap:24px}.trainer-photo{width:180px;margin:0 auto}.trainer-points{justify-items:center}}
-  footer{background:var(--mask);color:#a8987f;padding:30px 0;font-size:14px}
+  footer{background:var(--ink);color:#e9bfd2;padding:30px 0;font-size:14px;font-weight:500}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer b{color:var(--pink)}
 
-  .wa-float{position:fixed;bottom:20px;left:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .wa-float{position:fixed;bottom:20px;left:20px;z-index:30;width:62px;height:62px;background:#25d366;display:grid;place-items:center;box-shadow:5px 5px 0 var(--ink);border:3px solid var(--ink)}
 
   @media (max-width: 960px){
-    .hero .wrap,.training .grid,.contact .grid{grid-template-columns:1fr}
-    .hero-art{max-width:340px;order:-1}
-    .promise .wrap{grid-template-columns:1fr 1fr}
+    .hero .wrap,.training .grid,.contact .grid,.trainer-card{grid-template-columns:1fr}
+    .hero-art{max-width:320px;order:-1;margin-bottom:20px}
+    .stats .wrap{grid-template-columns:1fr 1fr;margin:0 20px}
+    .stat:nth-child(2){border-left:0}
+    .stat:nth-child(-n+2){border-bottom:4px solid var(--ink)}
     .step-list{grid-template-columns:1fr 1fr}
+    .step-list li{border-bottom:4px solid var(--ink)}
     .plans,.why-grid{grid-template-columns:1fr}
     .plan.featured{transform:none}
     .nav ul{display:none}
+    .trainer-photo{max-width:300px;width:100%;margin:0 auto 20px}
+    .guarantee .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
   }
   @media (max-width: 560px){
     body{font-size:16px}
     .wrap{padding:0 16px}
-    section{padding:64px 0}
-    .hero{padding:48px 0 64px}
-    .promise .wrap,.step-list,.row2{grid-template-columns:1fr}
-    .guarantee .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .badge.b1{left:0}.badge.b2{right:0}
+    section{padding:70px 0}
+    .hero{padding:40px 0 120px}
+    .hero h1{text-shadow:3px 3px 0 var(--pink-deep)}
+    .hero-ctas .btn{width:100%}
+    .training,.contact{padding:110px 0 80px}
+    .stats .wrap{grid-template-columns:1fr;margin:0 16px}
+    .step-list,.row2{grid-template-columns:1fr}
+    .stat{border-left:0 !important;border-bottom:4px solid var(--ink)}
+    .stat:last-child{border-bottom:0}
+    .step-list li{border-left:0}
+    .stamp.s1{right:0}.stamp.s2{left:0}
     .nav .btn-sm{display:none}
+    .training-card,form{padding:24px 18px;box-shadow:8px 8px 0 var(--ink)}
+    .ticker span{font-size:18px;padding:12px 18px}
+    .trainer-photo .name-tag{right:0}
   }
 </style>
 </head>
@@ -197,7 +238,7 @@
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="דף הבית">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4l6 8h8l6-8v14c0 6-4.5 10-10 10S6 24 6 18z" fill="#c8843a"/><path d="M11 17c0-1 1-2 2-2s2 1 2 2M17 17c0-1 1-2 2-2s2 1 2 2M13 22h6l-3 3z" fill="#15120e"/></svg>
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4l6 8h8l6-8v14c0 6-4.5 10-10 10S6 24 6 18z" fill="#ff1f7a"/><path d="M11 17c0-1 1-2 2-2s2 1 2 2M17 17c0-1 1-2 2-2s2 1 2 2M13 22h6l-3 3z" fill="#2a0a19"/></svg>
       מלינואה <span>פרו</span>
     </a>
     <ul>
@@ -205,9 +246,9 @@
       <li><a href="#training">האילוף</a></li>
       <li><a href="#process">התהליך</a></li>
       <li><a href="#plans">מסלולים</a></li>
-      <li><a href="#faq">שאלות נפוצות</a></li>
+      <li><a href="#faq">שאלות</a></li>
     </ul>
-    <a href="#contact" class="btn btn-primary btn-sm">לתיאום פגישה</a>
+    <a href="#contact" class="btn btn-primary btn-sm"><span>לתיאום עכשיו</span></a>
   </div>
 </nav>
 
@@ -215,108 +256,101 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:var(--fawn)">רועה בלגי מלינואה · אילוף אישי של אבי בוגנים</span>
-      <h1>לא רק כלב.<br><em>שותף מאולף</em> שמותאם בדיוק לך.</h1>
-      <p>אנחנו לא מוכרים כלב ונעלמים. כל מלינואה שיוצא מאיתנו עובר תוכנית אילוף אישית שבנויה סביבך – הבית, המשפחה, השגרה והמטרות שלך – ואנחנו מאלפים גם אותך, עד שאתם עובדים כצוות אחד.</p>
+      <span class="kicker">רועה בלגי מלינואה · אילוף אישי של אבי בוגנים</span>
+      <h1>לא רק כלב.<br><span class="box">שותף מאולף</span><br>שמקשיב רק לך.</h1>
+      <p>אנחנו לא מוכרים כלב ונעלמים. כל מלינואה שיוצא מאיתנו עובר תוכנית אילוף אישית שבנויה סביבך – הבית, המשפחה והמטרות שלך – ואבי מאלף גם אותך, עד שאתם עובדים כצוות אחד.</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">אני רוצה מלינואה מאולף</a>
-        <a href="#process" class="btn btn-ghost">איך זה עובד?</a>
+        <a href="#contact" class="btn btn-white"><span>אני רוצה מלינואה מאולף ←</span></a>
+        <a href="#process" class="btn btn-line"><span>איך זה עובד?</span></a>
       </div>
       <div class="trainer-chip"><span class="av">א״ב</span><div><b>אבי בוגנים</b><small>המאלף שילווה אותך ואת הכלב באופן אישי</small></div></div>
-      <div class="hero-stats">
-        <div><b>1:1</b><span>אילוף אישי לכל כלב</span></div>
-        <div><b>בבית שלך</b><span>מפגשי מסירה והטמעה</span></div>
-        <div><b>ליווי</b><span>גם אחרי שהכלב אצלך</span></div>
-      </div>
     </div>
 
     <div class="hero-art" aria-hidden="true">
-      <div class="ring"></div>
-      <!-- איור ראש מלינואה -->
-      <svg viewBox="0 0 400 400">
-        <defs>
-          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d8954a"/><stop offset="1" stop-color="#a9662a"/>
-          </linearGradient>
-          <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a1f15"/><stop offset="1" stop-color="#0d0a07"/>
-          </linearGradient>
-        </defs>
-        <!-- אוזניים -->
-        <path d="M120 175 L95 40 L185 120 Z" fill="url(#fur)"/>
-        <path d="M128 160 L112 75 L170 125 Z" fill="#2a1f15"/>
-        <path d="M280 175 L305 40 L215 120 Z" fill="url(#fur)"/>
-        <path d="M272 160 L288 75 L230 125 Z" fill="#2a1f15"/>
-        <!-- ראש -->
-        <path d="M200 105 C 270 105 300 150 300 205 C 300 245 275 270 250 300 L 225 345 C 212 362 188 362 175 345 L 150 300 C 125 270 100 245 100 205 C 100 150 130 105 200 105 Z" fill="url(#fur)"/>
-        <!-- מסכה שחורה -->
-        <path d="M200 175 C 240 175 262 200 262 232 C 262 262 245 285 232 305 L 222 340 C 212 356 188 356 178 340 L 168 305 C 155 285 138 262 138 232 C 138 200 160 175 200 175 Z" fill="url(#mask)"/>
-        <!-- עיניים -->
-        <ellipse cx="160" cy="205" rx="13" ry="10" fill="#1a120a"/>
-        <ellipse cx="240" cy="205" rx="13" ry="10" fill="#1a120a"/>
-        <circle cx="163" cy="202" r="4" fill="#e9b46a"/>
-        <circle cx="243" cy="202" r="4" fill="#e9b46a"/>
-        <!-- אף -->
-        <path d="M180 312 Q200 300 220 312 Q214 330 200 332 Q186 330 180 312 Z" fill="#000"/>
-        <!-- קולר -->
-        <path d="M150 355 Q200 385 250 355 L255 375 Q200 405 145 375 Z" fill="#c8843a" stroke="#15120e" stroke-width="3"/>
-        <circle cx="200" cy="392" r="9" fill="#f3d9a8" stroke="#15120e" stroke-width="3"/>
-      </svg>
-      <div class="badge b1"><i></i> אולף לבית עם ילדים</div>
-      <div class="badge b2"><i></i> ציות מלא בהליכה ברחוב</div>
+      <div class="frame">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff5c9d"/><stop offset="1" stop-color="#e6005f"/>
+            </linearGradient>
+          </defs>
+          <path d="M120 175 L95 40 L185 120 Z" fill="url(#fur)"/>
+          <path d="M128 160 L112 75 L170 125 Z" fill="#2a0a19"/>
+          <path d="M280 175 L305 40 L215 120 Z" fill="url(#fur)"/>
+          <path d="M272 160 L288 75 L230 125 Z" fill="#2a0a19"/>
+          <path d="M200 105 C 270 105 300 150 300 205 C 300 245 275 270 250 300 L 225 345 C 212 362 188 362 175 345 L 150 300 C 125 270 100 245 100 205 C 100 150 130 105 200 105 Z" fill="url(#fur)"/>
+          <path d="M200 175 C 240 175 262 200 262 232 C 262 262 245 285 232 305 L 222 340 C 212 356 188 356 178 340 L 168 305 C 155 285 138 262 138 232 C 138 200 160 175 200 175 Z" fill="#2a0a19"/>
+          <path d="M146 200 L174 196 L170 212 Z" fill="#fff"/>
+          <path d="M254 200 L226 196 L230 212 Z" fill="#fff"/>
+          <path d="M180 312 Q200 300 220 312 Q214 330 200 332 Q186 330 180 312 Z" fill="#000"/>
+          <path d="M150 355 Q200 385 250 355 L255 375 Q200 405 145 375 Z" fill="#fff" stroke="#2a0a19" stroke-width="4"/>
+          <circle cx="200" cy="390" r="10" fill="#ff1f7a" stroke="#2a0a19" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="stamp s1">אילוף 1:1</div>
+      <div class="stamp s2">ציות מלא ברחוב</div>
     </div>
   </div>
 </header>
 
-<!-- ===== הבטחה קצרה ===== -->
-<div class="promise">
+<!-- ===== פס רץ ===== -->
+<div class="ticker-clip" aria-hidden="true"><div class="ticker">
+  <div class="ticker-track">
+    <span>אילוף אישי לכל כלב</span><span>אבי מאלף גם אותך</span><span>מפגשים בבית שלך</span><span>ליווי אחרי המסירה</span><span>קווי דם נבחרים</span>
+    <span>אילוף אישי לכל כלב</span><span>אבי מאלף גם אותך</span><span>מפגשים בבית שלך</span><span>ליווי אחרי המסירה</span><span>קווי דם נבחרים</span>
+  </div>
+</div></div>
+
+<!-- ===== מספרים ===== -->
+<div class="stats">
   <div class="wrap">
-    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div><div><b>קווי דם בריאים</b><small>הורים בעלי אופי יציב ובדיקות</small></div></div>
-    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><b>התאמה אישית</b><small>בוחרים את הכלב לפי האופי שלך</small></div></div>
-    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></div><div><b>אילוף לפני המסירה</b><small>הכלב מגיע אליך כבר עם בסיס</small></div></div>
-    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>ליווי אחרי המכירה</b><small>זמינים לשאלות ולמפגשי חיזוק</small></div></div>
+    <div class="stat"><b>1:1</b><span>אילוף אישי</span><small>תוכנית לכל כלב ולכל בעלים</small></div>
+    <div class="stat"><b>בבית</b><span>שלך</span><small>מפגשי מסירה והטמעה</small></div>
+    <div class="stat"><b>100%</b><span>התאמה אישית</span><small>בוחרים כלב לפי האופי שלך</small></div>
+    <div class="stat"><b>ליווי</b><span>אחרי המסירה</span><small>זמינות לשאלות וחיזוקים</small></div>
   </div>
 </div>
 
 <!-- ===== המאלף ===== -->
 <section class="trainer" id="trainer">
-  <div class="wrap">
-    <div class="trainer-card">
-      <div class="trainer-photo" aria-hidden="true">
+  <div class="wrap trainer-card">
+    <div class="trainer-photo" aria-hidden="true">
+      <div class="ph">
         <!-- להחלפה בתמונה של אבי: <img src="avi.jpg" alt="אבי בוגנים"> -->
         <span>א״ב</span>
       </div>
-      <div>
-        <span class="eyebrow">נעים להכיר</span>
-        <h2>אבי בוגנים – המאלף שלך</h2>
-        <p class="lead">אבי מלווה כל כלב באופן אישי, מהבחירה ועד שהוא מרגיש בבית אצלך. הוא בונה את תוכנית האילוף בעצמו, עובד עם הכלב לפני המסירה, ואז מלמד אותך לעבוד איתו – כדי שהכלב יקשיב לך בדיוק כמו שהוא מקשיב לו.</p>
-        <ul class="trainer-points">
-          <li>עובד אישית עם כל כלב ועם כל משפחה</li>
-          <li>מגיע אליך הביתה למפגשי ההטמעה</li>
-          <li>זמין לשאלות גם אחרי המסירה</li>
-        </ul>
-        <a href="#contact" class="btn btn-primary">לשיחה עם אבי</a>
-      </div>
+      <div class="name-tag">אבי בוגנים</div>
+    </div>
+    <div>
+      <span class="kicker">נעים להכיר</span>
+      <h2>אבי בוגנים.<br><span class="hl"><span>המאלף שלך.</span></span></h2>
+      <p class="lead">אבי מלווה כל כלב באופן אישי – מהבחירה ועד שהוא מרגיש בבית אצלך. הוא בונה את תוכנית האילוף בעצמו, עובד עם הכלב לפני המסירה, ואז מלמד אותך לעבוד איתו – כדי שהכלב יקשיב לך בדיוק כמו שהוא מקשיב לו.</p>
+      <ul class="trainer-points">
+        <li>עובד אישית עם כל כלב ועם כל משפחה</li>
+        <li>מגיע אליך הביתה למפגשי ההטמעה</li>
+        <li>זמין לשאלות גם אחרי המסירה</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary"><span>לשיחה עם אבי ←</span></a>
     </div>
   </div>
 </section>
 
-<!-- ===== האילוף – הלב של העסק ===== -->
+<!-- ===== האילוף ===== -->
 <section class="training" id="training">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">ההבדל שלנו</span>
-      <h2>אבי מאלף את הכלב <span style="color:var(--fawn-deep)">בשבילך</span> – לא "באופן כללי"</h2>
-      <p class="lead">מלינואה הוא כלב מבריק, אנרגטי ועוצמתי. בידיים הנכונות הוא הכלב הכי נאמן ומדויק שתפגשו; בלי הכוונה נכונה הוא עלול להיות מאתגר. לכן אצלנו האילוף מתחיל עוד לפני שהכלב עובר אליך, ונבנה סביב מי שאתה ומה שאתה צריך.</p>
-      <p class="quote">"המטרה שלי היא לא כלב שמקשיב למאלף. המטרה היא כלב שמקשיב <b>לך</b>."<br><small style="color:var(--muted)">— אבי בוגנים</small></p>
+      <span class="kicker">ההבדל שלנו</span>
+      <h2>אבי מאלף את הכלב<br><span class="hl"><span>בשבילך.</span></span></h2>
+      <p class="lead">מלינואה הוא כלב מבריק, אנרגטי ועוצמתי. בידיים הנכונות הוא הכלב הכי נאמן ומדויק שתפגשו – בלי הכוונה נכונה הוא עלול להיות מאתגר. לכן האילוף מתחיל עוד לפני שהכלב עובר אליך, ונבנה סביב מי שאתה ומה שאתה צריך.</p>
+      <p class="quote">"המטרה שלי היא לא כלב שמקשיב למאלף. המטרה היא כלב שמקשיב לך."<small>— אבי בוגנים</small></p>
     </div>
     <div class="training-card">
       <h3>מה כולל האילוף האישי</h3>
       <ul class="checks">
         <li><span><b>אבחון צרכים:</b> שיחת היכרות על הבית, הילדים, בעלי חיים נוספים, שעות העבודה ומה אתה מצפה מהכלב.</span></li>
-        <li><span><b>תוכנית מותאמת:</b> בניית תוכנית אילוף לכלב הספציפי לפי המטרות שלך – משפחה, ספורט, שמירה או עבודה.</span></li>
-        <li><span><b>אילוף מקצועי לפני מסירה:</b> ציות בסיסי, הליכה ברצועה, שקט בבית, היענות לקריאה ועוד.</span></li>
-        <li><span><b>אילוף הבעלים:</b> מפגשים משותפים שבהם אתה לומד את הפקודות, שפת הגוף והתזמון – כדי שהכלב יעבוד איתך כמו שעבד איתנו.</span></li>
+        <li><span><b>תוכנית מותאמת:</b> תוכנית אילוף לכלב הספציפי לפי המטרות שלך – משפחה, ספורט, שמירה או עבודה.</span></li>
+        <li><span><b>אילוף לפני מסירה:</b> ציות בסיסי, הליכה ברצועה, שקט בבית, היענות לקריאה ועוד.</span></li>
+        <li><span><b>אילוף הבעלים:</b> מפגשים משותפים שבהם אתה לומד את הפקודות, שפת הגוף והתזמון.</span></li>
         <li><span><b>הטמעה בבית שלך:</b> מפגשים בסביבה האמיתית של הכלב, כדי שההרגלים יחזיקו לאורך זמן.</span></li>
       </ul>
     </div>
@@ -324,27 +358,27 @@
 </section>
 
 <!-- ===== התהליך ===== -->
-<section class="steps" id="process">
+<section id="process">
   <div class="wrap">
-    <span class="eyebrow">התהליך</span>
-    <h2>מהשיחה הראשונה ועד כלב שעובד איתך כצוות</h2>
-    <p class="lead">תהליך מסודר וברור, כדי שתדע בדיוק מה מקבלים בכל שלב.</p>
+    <span class="kicker">התהליך</span>
+    <h2>5 שלבים.<br><span class="hl"><span>אפס ניחושים.</span></span></h2>
+    <p class="lead">מהשיחה הראשונה ועד כלב שעובד איתך כצוות – תדע בדיוק מה מקבלים בכל שלב.</p>
     <ol class="step-list">
       <li><h3>שיחת היכרות</h3><p>מבינים את אורח החיים שלך, הניסיון שלך עם כלבים והמטרות.</p></li>
       <li><h3>התאמת כלב</h3><p>בוחרים יחד גור או כלב בוגר שהאופי והאנרגיה שלו מתאימים לך.</p></li>
-      <li><h3>אילוף מקצועי</h3><p>הכלב עובר אצלנו תוכנית אילוף לפי המטרות שהוגדרו.</p></li>
-      <li><h3>מסירה ואילוף משותף</h3><p>לומדים לעבוד יחד – בשטח אצלנו ואחר כך בבית שלך.</p></li>
+      <li><h3>אילוף מקצועי</h3><p>הכלב עובר אצל אבי תוכנית אילוף לפי המטרות שהוגדרו.</p></li>
+      <li><h3>מסירה ואילוף משותף</h3><p>לומדים לעבוד יחד – בשטח ואחר כך בבית שלך.</p></li>
       <li><h3>ליווי מתמשך</h3><p>מענה לשאלות ומפגשי חיזוק כשצריך, גם חודשים אחרי.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- ===== מסלולים ===== -->
-<section id="plans">
+<section class="plans-sec" id="plans">
   <div class="wrap">
-    <span class="eyebrow">מסלולי אילוף</span>
-    <h2>בוחרים את רמת האילוף שמתאימה לך</h2>
-    <p class="lead">כל מסלול כולל את הכלב, תוכנית אילוף אישית ומפגשי אילוף משותפים עם הבעלים. המחיר נקבע לפי גיל הכלב והמסלול – נשמח לפרט בשיחה.</p>
+    <span class="kicker">מסלולי אילוף</span>
+    <h2>בחר את <span class="hl"><span>הרמה שלך.</span></span></h2>
+    <p class="lead">כל מסלול כולל את הכלב, תוכנית אילוף אישית ומפגשי אילוף משותפים עם הבעלים. המחיר נקבע לפי גיל הכלב והמסלול – נפרט בשיחה.</p>
     <div class="plans">
       <article class="plan">
         <h3>כלב משפחה</h3>
@@ -354,13 +388,13 @@
           <li>ציות בסיסי: שב, ארצה, הישאר, בוא</li>
           <li>הליכה נינוחה ברצועה</li>
           <li>שקט בבית והיכרות עם ילדים</li>
-          <li>עבודה על חברותיות וסביבה עירונית</li>
+          <li>חברותיות וסביבה עירונית</li>
           <li>מפגשי אילוף משותפים לבני המשפחה</li>
         </ul>
-        <a href="#contact" class="btn btn-outline" data-plan="כלב משפחה">לפרטים על המסלול</a>
+        <a href="#contact" class="btn btn-primary" data-plan="כלב משפחה"><span>לפרטים</span></a>
       </article>
       <article class="plan featured">
-        <span class="tag">הכי מבוקש</span>
+        <span class="tag">🔥 הכי מבוקש</span>
         <h3>ציות מתקדם</h3>
         <p class="for">למי שרוצה כלב מדויק שעובד בכל מצב ובכל סביבה.</p>
         <div class="dur">ציות מלא + שליטה בהסחות</div>
@@ -371,7 +405,7 @@
           <li>קריאה אמינה גם בלי רצועה</li>
           <li>מפגשי הטמעה בבית ובסביבת המגורים</li>
         </ul>
-        <a href="#contact" class="btn btn-primary" data-plan="ציות מתקדם">אני רוצה את המסלול הזה</a>
+        <a href="#contact" class="btn btn-white" data-plan="ציות מתקדם"><span>אני רוצה את זה ←</span></a>
       </article>
       <article class="plan">
         <h3>הגנה ושמירה</h3>
@@ -384,34 +418,34 @@
           <li>אילוף בעלים מעמיק ואחריות בטיחותית</li>
           <li>ליווי צמוד לאורך תקופת ההטמעה</li>
         </ul>
-        <a href="#contact" class="btn btn-outline" data-plan="הגנה ושמירה">לפרטים על המסלול</a>
+        <a href="#contact" class="btn btn-primary" data-plan="הגנה ושמירה"><span>לפרטים</span></a>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ===== למה מלינואה ===== -->
-<section style="padding-top:20px">
+<section>
   <div class="wrap">
-    <span class="eyebrow">על הגזע</span>
-    <h2>למה דווקא רועה בלגי מלינואה?</h2>
+    <span class="kicker">על הגזע</span>
+    <h2>למה <span class="hl"><span>מלינואה?</span></span></h2>
     <div class="why-grid">
-      <article><h3>אינטליגנציה יוצאת דופן</h3><p>לומד מהר, נהנה לעבוד ומגיב לפקודות בדיוק רב. זו הסיבה שיחידות עילית בעולם בוחרות בו.</p></article>
-      <article><h3>נאמנות מוחלטת</h3><p>נקשר מאוד לבעלים ולמשפחה, ומפתח קשר עמוק עם מי שעובד איתו באופן עקבי.</p></article>
-      <article><h3>אתלטי ועמיד</h3><p>כלב בינוני, זריז ובריא, שמתאים לאנשים פעילים שאוהבים לצאת לשטח.</p></article>
+      <article><div class="num">01</div><h3>חכם בטירוף</h3><p>לומד מהר, נהנה לעבוד ומגיב לפקודות בדיוק רב. זו הסיבה שיחידות עילית בעולם בוחרות בו.</p></article>
+      <article><div class="num">02</div><h3>נאמן עד הסוף</h3><p>נקשר מאוד לבעלים ולמשפחה, ומפתח קשר עמוק עם מי שעובד איתו באופן עקבי.</p></article>
+      <article><div class="num">03</div><h3>אתלט אמיתי</h3><p>כלב בינוני, זריז ובריא, שמתאים לאנשים פעילים שאוהבים לצאת לשטח.</p></article>
     </div>
-    <div class="warn"><b>כדאי לדעת בכנות:</b> מלינואה צריך פעילות גופנית ומנטלית יומיומית והכוונה עקבית. בדיוק בגלל זה אנחנו לא מוסרים כלב בלי אילוף ובלי ללמד את הבעלים – כך הכלב והבית שלך מצליחים יחד.</div>
+    <div class="warn"><b>בכנות:</b> מלינואה צריך פעילות גופנית ומנטלית יומיומית והכוונה עקבית. בדיוק בגלל זה אנחנו לא מוסרים כלב בלי אילוף ובלי ללמד את הבעלים – כך הכלב והבית שלך מצליחים יחד.</div>
   </div>
 </section>
 
-<!-- ===== אחריות ===== -->
+<!-- ===== ליווי ===== -->
 <section class="guarantee">
   <div class="wrap">
     <div class="seal">ליווי<br>אחרי<br>המסירה</div>
     <div>
-      <h2>אנחנו נשארים איתך גם אחרי שהכלב בבית</h2>
-      <p>תקופת ההסתגלות היא החלק החשוב ביותר. לכן כל מסלול כולל זמינות לשאלות ואפשרות למפגשי חיזוק, כדי שמה שהכלב למד ימשיך להחזיק – ותמיד יהיה לך למי לפנות.</p>
-      <a href="#contact" class="btn btn-primary" style="margin-top:10px">דברו איתנו</a>
+      <h2>לא נעלמים.<br><span class="hl"><span>אף פעם.</span></span></h2>
+      <p>תקופת ההסתגלות היא החלק החשוב ביותר. לכן כל מסלול כולל זמינות לשאלות ואפשרות למפגשי חיזוק עם אבי, כדי שמה שהכלב למד ימשיך להחזיק – ותמיד יהיה לך למי לפנות.</p>
+      <a href="#contact" class="btn btn-primary" style="margin-top:14px;box-shadow:6px 6px 0 #fff"><span>דברו עם אבי ←</span></a>
     </div>
   </div>
 </section>
@@ -419,30 +453,31 @@
 <!-- ===== שאלות נפוצות ===== -->
 <section id="faq">
   <div class="wrap faq">
-    <span class="eyebrow">שאלות נפוצות</span>
-    <h2>כל מה שרציתם לשאול</h2>
+    <span class="kicker">שאלות נפוצות</span>
+    <h2>יש שאלות? <span class="hl"><span>יש תשובות.</span></span></h2>
     <details><summary>אין לי ניסיון עם כלבים. מלינואה מתאים לי?</summary><p>זה תלוי באורח החיים שלך. בשיחת ההיכרות נבדוק בכנות אם הגזע מתאים. אם כן – האילוף המשותף נועד בדיוק בשביל זה: ללמד אותך לעבוד עם הכלב בביטחון.</p></details>
     <details><summary>כמה זמן לוקח האילוף לפני שהכלב עובר אליי?</summary><p>משך האילוף תלוי בגיל הכלב ובמסלול שנבחר. נציג לוח זמנים מדויק כבר בשיחה הראשונה.</p></details>
-    <details><summary>אפשר לקנות גור ולאלף אותו בהמשך?</summary><p>בהחלט. לגורים אנחנו בונים תוכנית שמתחילה בחברות וציות בסיסי, וממשיכה בשלבים עם המשפחה בהתאם לגיל.</p></details>
+    <details><summary>אפשר לקנות גור ולאלף אותו בהמשך?</summary><p>בהחלט. לגורים בונים תוכנית שמתחילה בחברות וציות בסיסי, וממשיכה בשלבים עם המשפחה בהתאם לגיל.</p></details>
     <details><summary>האם האילוף מתבצע גם בבית שלי?</summary><p>כן. חלק מהמפגשים מתקיימים בבית ובסביבת המגורים שלך, כי שם הכלב יחיה – וזה מה שגורם להרגלים להחזיק.</p></details>
-    <details><summary>מה קורה אם יש בעיה אחרי המסירה?</summary><p>פונים אלינו. אנחנו זמינים לשאלות ומתאמים מפגשי חיזוק לפי הצורך.</p></details>
+    <details><summary>מה קורה אם יש בעיה אחרי המסירה?</summary><p>פונים לאבי. הוא זמין לשאלות ומתאם מפגשי חיזוק לפי הצורך.</p></details>
   </div>
 </section>
 
 <!-- ===== יצירת קשר ===== -->
-<section class="contact" id="contact" style="background:var(--surface);border-top:1px solid var(--line)">
+<section class="contact" id="contact">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">בואו נתחיל · אבי בוגנים</span>
-      <h2>ספרו לנו מה אתם מחפשים – ונתאים לכם כלב ותוכנית אילוף</h2>
-      <p class="lead">השאירו פרטים ואבי יחזור אליכם לשיחת היכרות ללא התחייבות.</p>
+      <span class="kicker">בואו נתחיל · אבי בוגנים</span>
+      <h2>הכלב שלך<br><span class="hl"><span>מחכה.</span></span></h2>
+      <p class="lead">ספרו לנו מה אתם מחפשים – ואבי יחזור אליכם לשיחת היכרות ללא התחייבות, עם הצעה לכלב ולתוכנית אילוף שמתאימים בדיוק לכם.</p>
       <ul class="contact-lines">
-        <li>📞 אבי בוגנים · <a href="tel:+972500000000">050-000-0000</a></li>
-        <li>💬 <a href="https://wa.me/972500000000" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
-        <li>📍 מרכז הארץ · ביקורים בתיאום מראש</li>
+        <li><span class="i">📞</span><span>אבי בוגנים · <a href="tel:+972500000000">050-000-0000</a></span></li>
+        <li><span class="i">💬</span><a href="https://wa.me/972500000000" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
+        <li><span class="i">📍</span><span>מרכז הארץ · ביקורים בתיאום מראש</span></li>
       </ul>
     </div>
     <form id="lead-form" novalidate>
+      <h3>השאר פרטים עכשיו</h3>
       <div class="row2">
         <label>שם מלא<input name="name" required autocomplete="name"></label>
         <label>טלפון<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
@@ -465,7 +500,7 @@
       <label>ספרו לנו קצת על הבית (ילדים, חיות נוספות, ניסיון)
         <textarea name="notes" rows="3"></textarea>
       </label>
-      <button class="btn btn-primary" type="submit">שלחו לי פרטים בוואטסאפ</button>
+      <button class="btn btn-primary" type="submit"><span>שלחו לאבי בוואטסאפ ←</span></button>
       <p class="form-note">הלחיצה פותחת הודעה מוכנה בוואטסאפ עם הפרטים שמילאתם.</p>
       <div class="sent" id="sent">תודה! אבי יחזור אליכם בהקדם.</div>
     </form>
@@ -474,20 +509,19 @@
 
 <footer>
   <div class="wrap">
-    <span>© מלינואה פרו · גידול ואילוף רועה בלגי מלינואה · המאלף: אבי בוגנים</span>
+    <span>© <b>מלינואה פרו</b> · גידול ואילוף רועה בלגי מלינואה · המאלף: אבי בוגנים</span>
     <span>אילוף אישי · התאמה לבעלים · ליווי מתמשך</span>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="וואטסאפ">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
 </a>
 
 <script>
   // מספר הוואטסאפ של העסק – להחליף למספר האמיתי (פורמט בינלאומי ללא +)
   const WHATSAPP_NUMBER = '972500000000';
 
-  // לחיצה על כפתור מסלול בוחרת אותו בטופס
   document.querySelectorAll('[data-plan]').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById('plan').value = btn.dataset.plan;
